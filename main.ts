@@ -29,3 +29,7 @@ function checkSentence(value: string): void {
 checkSentence(SENTENCE);
 fs.mkdirSync("/output", { recursive: true });
 fs.writeFileSync(TARGET, SENTENCE, "utf8");
+// Confirm the bytes on disk are the sentence, by reading them back.
+const onDisk = fs.readFileSync(TARGET, "utf8");
+if (onDisk !== SENTENCE) fail("disk copy differs from the sentence");
+checkSentence(onDisk);
