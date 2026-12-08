@@ -22,6 +22,8 @@ function checkSentence(value: string): void {
   if (!value.endsWith(".")) fail("must end with a full stop");
   const extra = value.slice(0, -1).match(/[.!?]/g) ?? [];
   if (extra.length !== 0) fail("must be a single sentence");
+  const words = value.split(" ").filter((w) => w.length > 0);
+  if (words.length < 5) fail("too short to say anything");
 }
 
 checkSentence(SENTENCE);
